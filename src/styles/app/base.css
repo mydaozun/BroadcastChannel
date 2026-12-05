@@ -89,4 +89,57 @@
     border: 0;
     border-top: 1px dashed var(--border-color);
   }
+
+/* ==================== 左右两栏布局 ==================== */
+.layout-wrapper {
+  display: flex;
+  gap: 3.5rem;
+  margin-top: 2rem;
+  align-items: flex-start;
+}
+
+main#main-content {
+  flex: 1;
+  min-width: 0;
+  max-width: 680px;
+}
+
+/* 右侧侧边栏 - 强制 footer 左对齐 */
+.sidebar {
+  width: 320px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;           /* 关键：让 footer 撑满整个 sidebar 宽度 */
+}
+
+/* Footer - 左侧边框对齐上方内容 */
+.site-footer {
+  text-align: center;
+  width: 100% !important;
+  margin: 1.5rem 0 0 0;
+  padding: 1.8rem 1.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--background-color);
+  box-sizing: border-box;
+  
+  /* 最高优先级强制左对齐 */
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* 移动端适配 */
+@media (max-width: 1024px) {
+  .layout-wrapper {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .sidebar {
+    width: 100%;
+    position: static;
+  }
+}
 }
